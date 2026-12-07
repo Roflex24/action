@@ -1,5 +1,5 @@
 name: 'Hello Action'
-description: 'Устанавливает зависимости и печатает версию Node'
+description: 'Демонстрирует работу composite action'
 runs:
   using: 'composite'
   steps:
@@ -7,6 +7,10 @@ runs:
       run: node --version
       shell: bash
 
-    - name: Установить зависимости
-      run: npm install
+    - name: Показать версию npm
+      run: npm --version
+      shell: bash
+
+    - name: Показать рабочую директорию
+      run: pwd
       shell: bash
