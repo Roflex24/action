@@ -8,5 +8,5 @@ runs:
       shell: bash
 
     - name: Установить зависимости
-      run: npm ci
+      run: npm install
       shell: bash
