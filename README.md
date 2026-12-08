@@ -1,6 +1,4 @@
-# Метрики finance
 
-Источник данных [Roflex24/finance](https://github.com/Roflex24/finance).
 
 <!-- finance-metrics:start -->
 ## Статистика репозитория
