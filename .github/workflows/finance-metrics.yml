@@ -1,0 +1,59 @@
+name: Update finance metrics
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: finance-readme
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update-readme:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout action
+        uses: actions/checkout@v7
+        with:
+          ref: refs/heads/main
+
+      - name: Checkout finance
+        uses: actions/checkout@v7
+        with:
+          repository: Roflex24/finance
+          path: finance
+          token: ${{ secrets.FINANCE_REPO_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install cloc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cloc
+
+      - name: Generate README metrics
+        run: python3 .github/scripts/finance_metrics.py finance README.md
+
+      - name: Commit README changes
+        run: |
+          git add -- README.md
+          if git diff --cached --quiet -- README.md; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Update finance metrics'
+          git push origin HEAD:refs/heads/main
