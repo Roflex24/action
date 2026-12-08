@@ -1,7 +1,6 @@
 name: Build and test finance
 
 on:
-  push:
   workflow_dispatch:
 
 permissions:

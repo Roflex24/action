@@ -1,9 +1,6 @@
 name: Update finance metrics
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 concurrency:
